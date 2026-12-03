@@ -1,0 +1,250 @@
+{
+ "version": "1.1.0",
+ "source": "data/v1.1/kb_rules_v1.1.json (derived from 30 context units of HISANA_Real_Fraud_Collection_v1.0)",
+ "entries": [
+  {
+   "id": "V11-KB01",
+   "topic": "otp",
+   "guidance": "لا تشارك رمز التحقق مع أي شخص حتى لو ادعى أنه من الدعم أو البنك؛ أمّن حسابك من التطبيق الرسمي.",
+   "source_units": [
+    "B002-I04",
+    "B002-I05",
+    "B002-I06",
+    "B002-I36",
+    "B002-I37"
+   ]
+  },
+  {
+   "id": "V11-KB02",
+   "topic": "bank_call",
+   "guidance": "إذا اتصل بك من يدّعي أنه من البنك فأنهِ المكالمة واتصل بالرقم الرسمي المطبوع على بطاقتك.",
+   "source_units": [
+    "B002-T18",
+    "B002-I38",
+    "B002-I39",
+    "B002-I40"
+   ]
+  },
+  {
+   "id": "V11-KB03",
+   "topic": "delivery",
+   "guidance": "تحقق من الشحنة ورسومها وعنوانها من تطبيق شركة الشحن الرسمي، ولا ترد على الرسالة ولا تفتح رابطها.",
+   "source_units": [
+    "B001-I05",
+    "B001-I07",
+    "B002-I02"
+   ]
+  },
+  {
+   "id": "V11-KB04",
+   "topic": "loss",
+   "guidance": "عند الدفع أو إدخال بيانات البطاقة: جمّد البطاقة فورًا من تطبيق البنك وتواصل مع البنك وقدّم بلاغًا عبر القنوات الرسمية.",
+   "source_units": [
+    "B001-I05"
+   ]
+  },
+  {
+   "id": "V11-KB05",
+   "topic": "recovery",
+   "guidance": "لا توجد جهة تسترد أموالك مقابل رسوم أو عبر حساب خاص؛ البلاغ يكون عبر البنك والقنوات الرسمية فقط.",
+   "source_units": [
+    "B001-I11",
+    "B001-I12"
+   ]
+  },
+  {
+   "id": "V11-KB06",
+   "topic": "jobs",
+   "guidance": "تحقق من الوظيفة عبر موقع الجهة الرسمي؛ الدخل اليومي المرتفع مقابل مهام بسيطة والانتقال إلى تيليجرام علامات احتيال.",
+   "source_units": [
+    "B002-I42",
+    "B002-T16",
+    "B002-I41"
+   ]
+  },
+  {
+   "id": "V11-KB07",
+   "topic": "marketplace",
+   "guidance": "لا تحوّل عربونًا لبائع لم تتحقق من هويته ومن وجود السلعة؛ استخدم وسيطًا أو منصة موثوقة.",
+   "source_units": [
+    "B001-I08"
+   ]
+  },
+  {
+   "id": "V11-KB08",
+   "topic": "academic_medical",
+   "guidance": "خدمات حل الواجبات والأعذار الطبية غير النظامية قد تنتهي بالدفع ثم الحظر؛ استخدم القنوات الجامعية والطبية المعتمدة.",
+   "source_units": [
+    "B002-T16",
+    "B002-I41",
+    "B001-T12"
+   ]
+  },
+  {
+   "id": "V11-KB09",
+   "topic": "awareness_signals",
+   "guidance": "علامات عامة: استعجال، تهديد بإيقاف، جائزة غير متوقعة، رابط لا يطابق اسم الجهة، طلب بيانات أو رمز أو دفع.",
+   "source_units": [
+    "B002-I03",
+    "B002-I14",
+    "B002-I16",
+    "B002-I22",
+    "B002-I23",
+    "B002-T17"
+   ]
+  },
+  {
+   "id": "V11-KB10",
+   "topic": "donations",
+   "guidance": "تبرع عبر المنصات الرسمية المعروفة، وتحقق من الجهة قبل الدفع عبر رابط وصلك في رسالة.",
+   "source_units": [
+    "B002-I29",
+    "B002-I43",
+    "B002-I30",
+    "B002-I31",
+    "B002-T02"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "V11-R01",
+   "name": "otp_share_request",
+   "logic": "request to SEND/SHARE a verification code to the sender + (support/bank/platform impersonation OR lock/close threat)",
+   "weight": "strong",
+   "source_units": [
+    "B002-I04",
+    "B002-I05",
+    "B002-I06",
+    "B002-I36",
+    "B002-T18"
+   ]
+  },
+  {
+   "id": "V11-R02",
+   "name": "otp_protective_vs_request",
+   "logic": "'do not share the code' (protective) must lower risk; a request to share it must raise risk; an OTP alone is legit context",
+   "weight": "modifier",
+   "source_units": [
+    "B002-I37",
+    "B002-I14"
+   ]
+  },
+  {
+   "id": "V11-R03",
+   "name": "delivery_fee_or_address_link",
+   "logic": "delivery entity/parcel + (small fee OR address update) + (link OR 'reply 1/Y to activate the link')",
+   "weight": "strong",
+   "source_units": [
+    "B001-I05",
+    "B001-I07",
+    "B002-I02"
+   ]
+  },
+  {
+   "id": "V11-R04",
+   "name": "brand_page_host_mismatch",
+   "logic": "page/link showing an entity brand while the host does not match the entity's verified domains (no visit, local list only)",
+   "weight": "strong",
+   "source_units": [
+    "B001-I07",
+    "B001-I11"
+   ]
+  },
+  {
+   "id": "V11-R05",
+   "name": "fund_recovery_offer",
+   "logic": "targets past victims + promise to recover money/compensation + private contact or imitation of an official complaint page",
+   "weight": "strong",
+   "source_units": [
+    "B001-I11",
+    "B001-I12"
+   ]
+  },
+  {
+   "id": "V11-R06",
+   "name": "task_job_high_pay",
+   "logic": "high daily pay for simple tasks + scarcity + welcome bonus OR move to Telegram/WhatsApp",
+   "weight": "strong",
+   "source_units": [
+    "B002-I42",
+    "B002-T16"
+   ]
+  },
+  {
+   "id": "V11-R07",
+   "name": "warning_text_not_scam",
+   "logic": "awareness/warning wording (e.g. 'انتبهوا', 'احذر', lists of scam types) without a request -> must not be flagged as an incoming scam",
+   "weight": "negative",
+   "source_units": [
+    "B001-T12",
+    "B002-T17",
+    "B002-I03",
+    "B002-I14",
+    "B002-I16",
+    "B002-I22",
+    "B002-I23",
+    "B002-I42"
+   ]
+  },
+  {
+   "id": "V11-R08",
+   "name": "donation_or_service_not_auto_positive",
+   "logic": "donation appeals, academic/medical services and unverified emails stay 'suspicious' at most unless a strong indicator is present",
+   "weight": "cap",
+   "source_units": [
+    "B002-I29",
+    "B002-I43",
+    "B002-I30",
+    "B002-I31",
+    "B002-T02",
+    "B002-I41"
+   ]
+  }
+ ],
+ "rule_to_kb": {
+  "V11-R01": [
+   "V11-KB01",
+   "V11-KB02"
+  ],
+  "V11-R03": [
+   "V11-KB03",
+   "V11-KB04"
+  ],
+  "V11-R04": [
+   "V11-KB09"
+  ],
+  "V11-R05": [
+   "V11-KB05"
+  ],
+  "V11-R06": [
+   "V11-KB06"
+  ]
+ },
+ "type_to_kb": {
+  "otp_theft": [
+   "V11-KB01"
+  ],
+  "account_suspension": [
+   "V11-KB02"
+  ],
+  "fake_fee_payment": [
+   "V11-KB03",
+   "V11-KB04"
+  ],
+  "fake_refund": [
+   "V11-KB05",
+   "V11-KB04"
+  ],
+  "job_offer": [
+   "V11-KB06"
+  ],
+  "donation": [
+   "V11-KB10"
+  ]
+ },
+ "topic_rx": {
+  "V11-KB08": "(?:بحوث|البحوث|واجبات|الواجبات|رسائل الماجستير|مشاريع التخرج|اعذار|سكليف|سكاليف|اجازه مرضيه)",
+  "V11-KB07": "(?:عربون|العربون)"
+ }
+}

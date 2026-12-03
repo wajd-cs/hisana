@@ -1,0 +1,76 @@
+{
+ "engine": "1.1.1",
+ "status": "INTERNAL VALIDATION ONLY - not an independent evaluation; optimistic (thresholds were chosen on the same OOF scores)",
+ "scope": "V1.1 development set (338 = 270 legit + 32 real scam + 36 synthetic); grouped OOF; frozen thresholds",
+ "positive": "verdict suspicious or scam",
+ "seed_42_real_scam_vs_legit": {
+  "n": 302,
+  "tp": 29,
+  "fn": 3,
+  "fp": 24,
+  "tn": 246,
+  "accuracy": 0.9106,
+  "accuracy_wilson95": [
+   0.873,
+   0.9378
+  ],
+  "precision": 0.5472,
+  "precision_wilson95": [
+   0.4145,
+   0.6734
+  ],
+  "recall": 0.9062,
+  "recall_wilson95": [
+   0.7578,
+   0.9676
+  ],
+  "f1": 0.6824,
+  "false_positive_rate": 0.0889,
+  "fpr_wilson95": [
+   0.0605,
+   0.1289
+  ]
+ },
+ "seed_42_all_incl_synthetic": {
+  "n": 338,
+  "tp": 65,
+  "fn": 3,
+  "fp": 24,
+  "tn": 246,
+  "accuracy": 0.9201,
+  "accuracy_wilson95": [
+   0.8863,
+   0.9445
+  ],
+  "precision": 0.7303,
+  "precision_wilson95": [
+   0.63,
+   0.8116
+  ],
+  "recall": 0.9559,
+  "recall_wilson95": [
+   0.8781,
+   0.9849
+  ],
+  "f1": 0.828,
+  "false_positive_rate": 0.0889,
+  "fpr_wilson95": [
+   0.0605,
+   0.1289
+  ]
+ },
+ "mean_3_seeds_real_scam_vs_legit": {
+  "accuracy": 0.9029,
+  "precision": 0.5248,
+  "recall": 0.8854,
+  "f1": 0.659,
+  "false_positive_rate": 0.0951
+ },
+ "response_time_ms": {
+  "mean": 2.04,
+  "p95": 5.3,
+  "max": 28.73,
+  "n": 338,
+  "measured": "tests/check_v11_server.py on V1.1.1, engine only, local machine"
+ }
+}

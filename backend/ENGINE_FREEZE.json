@@ -1,0 +1,82 @@
+{
+ "engine": "HISANA local hybrid engine",
+ "version": "1.1.1",
+ "frozen_on": "2026-12-03",
+ "approved": [
+  "V1.1.1 official-domain fix before the independent evaluation (owner decision 2026-12-03)"
+ ],
+ "change": "db/hisana.db: 23 verified official domains (22 entities) + 4 sources; log kb/v1.1.1/domain_verification_v1.1.1.csv",
+ "settings": {
+  "rules": "v11",
+  "C": 3.0,
+  "real_weight": 1,
+  "fusion": "mean",
+  "real_recall": 0.8021,
+  "real_min": 24,
+  "syn_recall": 0.9815,
+  "fa_rate": 0.1
+ },
+ "anchors": {
+  "s30": 0.7189349112426036,
+  "s60": 0.8461538461538461,
+  "rules_r30": 3,
+  "rules_r60": 4,
+  "basis": "V1.1: dev-only grouped OOF, end to end with backend link rule; legit false alarms <= 10%; s60 = 'scam' verdict on legit <= 1%"
+ },
+ "identical_to_v1_1_0": {
+  "app/engine_core.py": true,
+  "app/engine_model.json": true,
+  "app/link_analyzer.py": true,
+  "kb/indicator_lexicon.json": true,
+  "kb/kb_v1.1.json": true
+ },
+ "tests": {
+  "tests/test_logic.py": {
+   "ok": true,
+   "last": "كل الاختبارات نجحت"
+  },
+  "tests/test_engine.py": {
+   "ok": true,
+   "last": "كل اختبارات المحرك نجحت"
+  },
+  "tests/test_v11.py": {
+   "ok": true,
+   "last": "كل اختبارات V1.1 نجحت"
+  },
+  "tests/test_v111.py": {
+   "ok": true,
+   "last": "كل اختبارات V1.1.1 نجحت"
+  },
+  "tests/test_ocr.py": {
+   "ok": true,
+   "last": "blank_synthetic.png: refused -> no text found in the image"
+  }
+ },
+ "files": {
+  "app/ai_engine.py": "6069b4095753b362d93635d5c1abc275056039740da3cc76aedbc5326bf7c1d1",
+  "app/engine_core.py": "af2f38e6e3281eaf1a7e5c0525a35a18a11b30b5ddc38fc90a3e30cf3c12b027",
+  "app/engine_model.json": "802148571eb099a109b78df890797ec66a3b87723afded15c161f803eb50786f",
+  "app/link_analyzer.py": "f12708cecdd7c44f94fb8b081d703f3407a577e814689f6e05811c3035a05ea2",
+  "app/ocr.py": "bb95505c6bb098699ad42d69a1f313669a2188e8a2bbab653754f8ea60fd25d1",
+  "app/analyzer.py": "43e4ff23eab1604383f523a984a605fa180df87c71290f0ff7c2a9044c2a2c53",
+  "db/hisana.db": "4c9ca94f40b7815ebdf80fbbc9f3a96db0d16bb31f43876b87d6350094301ae7",
+  "kb/indicator_lexicon.json": "abecb33b9f9b5ee00ced9b38a082793de14cc0a2cd894c83ccdb987c2c3f7433",
+  "kb/kb_v1.1.json": "f9257fc70414f97f7dd5e047cec7e0f8ff82d465b1524bf4055e380aaf97641b",
+  "requirements.txt": "aa1e4995cd84b277b28b985bf12b3e60df5cf0f04c6aec9bcc9a23102af2b4cd",
+  "requirements-lock.txt": "a60ee3fedb3cf4752da26bd6f51d5dd733206dd64001e388212aaa77409295ae"
+ },
+ "dev_effect_mean_3_seeds": {
+  "before": {
+   "real_recall": 0.8333,
+   "syn_recall": 0.9907,
+   "fa_rate": 0.1062
+  },
+  "after": {
+   "real_recall": 0.8854,
+   "syn_recall": 0.9907,
+   "fa_rate": 0.0951
+  }
+ },
+ "previous_versions": "1.0.0 in backend/ and archive/V1.0.0/; 1.1.0 in backend_v1.1/ (both unchanged)",
+ "note": "Development (out-of-fold) results only; not an independent evaluation. Any change to these files = a new version."
+}
