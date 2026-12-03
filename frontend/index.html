@@ -439,6 +439,7 @@ section.enter>.wrap{animation:enter .7s cubic-bezier(.2,.7,.1,1) both}
 <p class="wrap fdisc">هذه النصائح تساعدك على الانتباه، لكنها لا تضمن سلامة الرسالة. عند الشك، تواصل مع الجهة من قنواتها الرسمية.</p>
 </footer>
 
+<script src="config.js"></script>
 <script src="hisana_kb.js"></script>
 <script>
 {
@@ -554,7 +555,7 @@ function analyze(text){
 
 
 /* ===== الربط مع خادم حصانة (Backend v0.2) — مع رجوع للتحليل المحلي ===== */
-const API_BASE=(()=>{try{const q=new URLSearchParams(location.search).get('api');if(q)return q.replace(/\/$/,'');}catch(e){}return 'http://127.0.0.1:8000';})();
+const API_BASE=(()=>{try{const q=new URLSearchParams(location.search).get('api');if(q)return q.replace(/\/$/,'');}catch(e){}const h=(window.HISANA_API||'').trim();return h?h.replace(/\/$/,''):'http://127.0.0.1:8000';})();
 let apiOn=null,apiDownAt=0;
 async function api(path,opt={},ms=20000){if(apiOn===false&&Date.now()-apiDownAt<30000)throw new Error('down');
  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
@@ -564,6 +565,8 @@ const postJ=(path,body,ms)=>api(path,{method:'POST',headers:{'Content-Type':'app
 function setApi(on){apiOn=on;if(!on)apiDownAt=Date.now();
 }
 api('/health',{},2500).catch(()=>{});
+/* إيقاظ الخادم المستضاف إذا كان نائمًا: انتظار بلا مهلة، ثم يُعلَّم متصلًا */
+fetch(API_BASE+'/health').then(r=>{if(r.ok)setApi(true);}).catch(()=>{});
 const LV={high:'high',medium:'susp',low:'low'};
 const lvl=r=>r.level&&LV[r.level]?LV[r.level]:r.score>=55?'high':r.score>=25?'susp':'low';
 const srcLine=r=>r.api?'':'<p class="muted src-local" style="margin-top:6px;font-size:13px">تحليل مبدئي داخل المتصفح، الخادم غير متصل</p>';
