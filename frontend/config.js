@@ -1,4 +1,3 @@
 /* HISANA — رابط الخادم المستضاف.
-   اكتب رابط الخادم بين علامتي التنصيص، مثل: "https://hisana-api.onrender.com"
-   إذا تركته فارغًا، يحاول الموقع الاتصال بالخادم على جهازك (127.0.0.1:8000). */
-window.HISANA_API = "";
+ */
+window.HISANA_API = "https://hisana-api.onrender.com";
